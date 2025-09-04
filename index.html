@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Menu Design</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+
+      <div class="selector">
+
+        <div id="header">
+          <p id="select-text">Select Social Media</p>
+          <img src="./images/social/show-more.png" alt="" id="rotate-icon"/>
+        </div>
+
+
+        <ul id="list" class="hide">
+            <li class="items">
+              <img src="./images/social/img_1.webp" alt="" />
+              <p>Linkedln</p>
+            </li>
+            <li class="items">
+              <img src="./images/social/img_2.png" alt="" />
+              <p>Facebook</p>
+            </li>
+            <li class="items">
+              <img src="./images/social/twitter-png.png" alt="" />
+              <p>Twitter</p>
+            </li>
+            <li class="items">
+              <img src="./images/social/img_3.png" alt="" />
+              <p>Goggle</p>
+            </li>
+            <li class="items">
+              <img src="./images/social/img_4.png" alt="" />
+              <p>Github</p>
+            </li>
+          </ul>
+
+      </div>
+    </div>
+
+
+    <script>
+        const header = document.getElementById("header");
+        console.log(header)
+        const selectText = document.getElementById("select-text");
+        const list = document.getElementById("list");
+        const items = document.getElementsByClassName("items");
+        const rotateIcon = document.getElementById("rotate-icon");
+
+        header.onclick = function(){  
+            
+            list.classList.toggle("hide")
+            rotateIcon.classList.toggle("rotate")
+        }
+
+        for (item of items) {
+           item.onclick = function(){
+            selectText.innerHTML = this.textContent;
+            list.classList.toggle("hide");
+            rotateIcon.classList.toggle("rotate");
+           }
+        }
+
+
+
+    </script>
+  </body>
+</html>

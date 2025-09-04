@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecting Menu</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="contents">
+            <div id="head-bar">
+                <p id="selectText">Select items</p>
+                <img src="../images/social/show-more.png" alt="" id="arrow-icon">
+            </div>
+
+            <ul id="lists" class="hide">
+                <li class="options">
+                    <img src="../images/social/img_1.webp" alt="">
+                    <p>Linkedln</p>
+                </li>
+
+                <li class="options">
+                    <img src="../images/social/img_2.png" alt="">
+                    <p>Facebook</p>
+                </li>
+
+                <li class="options">
+                    <img src="../images/social/twitter-png.png" alt="">
+                    <p>Twitter</p>
+                </li>
+                <li class="options">
+                    <img src="../images/social/img_3.png" alt="">
+                    <p>Goggle</p>
+                </li>
+                <li class="options">
+                    <img src="../images/social/img_4.png" alt="">
+                    <p>Github</p>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const header = document.getElementById("head-bar");
+        const lists = document.getElementById("lists");
+        const options = document.querySelectorAll(".options");
+        const selectText = document.getElementById("selectText");
+       
+
+        header.addEventListener("click", ()=>{
+            lists.classList.toggle("hide");
+        })
+
+        for (let i = 0; i < options.length; i++) {
+            const element = options[i];
+            element.addEventListener("click", () =>{
+                selectText.innerHTML = this.content;
+            })
+            
+        }
+    </script>
+    
+</body>
+</html>
